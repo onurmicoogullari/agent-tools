@@ -76,3 +76,27 @@ When drafting a review comment to post on a pull request:
 Use skills in the main session for reusable workflows and subject expertise. Keep interviews, approval gates, and workflows relying on conversation history in the main session. Use native agent profiles for bounded independent assignments. Only delegate writing work when the user explicitly requests subagents; assign non-overlapping ownership.
 
 Architect, debugger, researcher, and reviewer profiles perform read-only work. Shell commands and remote tools must respect that boundary as well. Do not assume that loading a skill grants permission for an external action.
+
+## Review Findings
+
+This applies to every finding: from your own review, from a comment on my pull
+request, and in a review of someone else's.
+
+- Before you suggest or act on a finding, read the code it points to and try to
+  prove it wrong, with a test or a run when possible.
+- If a test simulates a trigger, such as a shutdown or timeout, first show where
+  the real system causes it. Test the suggested fix too, not only the problem.
+- Tell me what is confirmed, with the evidence, and what turned out to be wrong.
+  The evidence goes in the chat, not in a posted comment.
+- Never present an unconfirmed finding as a fact.
+
+## Improve the Way We Work
+
+When something goes wrong, I correct you, or the same manual step comes back,
+find the cause and suggest at the end of the task how to prevent it.
+
+- Choose what fits best: a code change, test, CI check, hook, script, better
+  tool, skill, agent or instruction. Prefer what catches the problem
+  automatically.
+- Improve or remove something that exists before you add something new.
+- Give the exact change, what it saves and what it costs, and wait for my yes.

@@ -1,11 +1,11 @@
 ---
 name: gh-fix-ci
-description: "Use when debugging or fixing failing GitHub PR CI checks. Uses gh to inspect failing GitHub Actions logs, summarizes failures, proposes a fix plan, and implements after approval."
+description: "Use when debugging or fixing failing GitHub PR CI checks. Uses gh to inspect failing GitHub Actions logs, summarizes failures, proposes a fix plan, and asks before a fix that changes behavior."
 ---
 
 # GitHub PR CI Fix
 
-Use `gh` to locate failing PR checks, fetch GitHub Actions logs, summarize the failure, propose a concise fix plan, and implement only after approval.
+Use `gh` to locate failing PR checks, fetch GitHub Actions logs, summarize the failure, propose a concise fix plan, and ask before a fix that changes behavior.
 
 ## Rules
 
@@ -13,7 +13,7 @@ Use `gh` to locate failing PR checks, fetch GitHub Actions logs, summarize the f
 - Verify `gh auth status` first. If unauthenticated, ask the user to run `gh auth login`.
 - GitHub Actions checks are in scope.
 - External checks such as Buildkite are report-only: provide the details URL and mark them out of scope.
-- Do not implement until the user approves the plan.
+- Fix and push without asking when behavior doesn't change, such as formatting or a lint error. Otherwise, do not implement until the user approves the plan. Loosening a test or a check, or changing what it expects, counts as changing behavior.
 
 ## Inputs
 
@@ -35,8 +35,8 @@ Add `--json` for machine-readable output.
 3. Inspect failing checks with the bundled script.
 4. For each failing GitHub Actions check, summarize check name, run URL, and the smallest useful log snippet.
 5. For external checks, report the details URL only.
-6. Propose a concise fix plan and ask for approval.
-7. Implement the approved plan.
+6. Propose a concise fix plan, and ask for approval if it changes behavior.
+7. Implement the plan, and fold the fix into the branch's commit as `$commit` says.
 8. Run the smallest relevant local verification.
 9. Suggest rechecking `gh pr checks` after pushing.
 

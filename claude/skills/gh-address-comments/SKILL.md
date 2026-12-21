@@ -11,8 +11,9 @@ Use this skill to inspect and address review comments on the open GitHub PR for 
 
 - Use `gh` for GitHub operations.
 - Verify `gh auth status` first. If unauthenticated, ask the user to run `gh auth login`.
-- Do not push or resolve conversations unless the user explicitly asks.
-- Ask which comments to address before editing.
+- Check each comment before suggesting anything, as "Review Findings" in `CLAUDE.md` says.
+- Ask which comments to address before editing. The user's choice covers pushing the chosen fixes and posting the chosen replies as shown. Do not push or post anything else, and do not resolve conversations unless the user explicitly asks.
+- Exception: fix and push formatting, conflict-free rebases and CI faults without asking when behavior doesn't change.
 
 ## Workflow
 
@@ -23,10 +24,11 @@ Use this skill to inspect and address review comments on the open GitHub PR for 
    ```
 
 2. Summarize all review threads and comments needing attention.
-3. Number each item and describe the likely fix.
-4. Ask the user which numbered items to address.
+3. Number each item. Say whether it is confirmed, with the evidence, and suggest a fix and a reply.
+4. Ask the user which fixes and replies to use.
 5. Apply fixes only for selected comments.
 6. Run the smallest relevant verification.
-7. Summarize what was addressed and what remains.
+7. Fold the fixes into the branch's commit as `commit` says, push, and post the chosen replies.
+8. Summarize what was addressed and what remains.
 
 If `gh` reports auth/rate-limit issues, stop and ask the user to re-authenticate or retry later.

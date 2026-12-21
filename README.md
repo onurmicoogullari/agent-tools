@@ -36,13 +36,13 @@ Each skill is a directory containing a `SKILL.md` entry point. Some include refe
 
 ## What's included
 
-- **Development workflows:** code review, guided pull request review, simplification, commits, pull requests, CI troubleshooting, and explanations of unfamiliar code.
+- **Development workflows:** taking a change from spec to pull request, code review, guided pull request review, simplification, commits, pull requests, CI troubleshooting, and explanations of unfamiliar code.
 - **Engineering:** backend services, Go, Rust, Kubernetes/OpenShift, infrastructure as code, developer platforms, security, observability, and reliability.
 - **Interface design:** frontend design plus focused workflows for accessibility audits, layout, typography, animation, responsiveness, performance, and polish.
-- **Planning and documentation:** implementation plans, design interviews, writing for docs, emails, and messages, diagrams, Azure DevOps work items, and Notion workflows.
+- **Planning and documentation:** implementation plans, design interviews, writing for docs, emails, and messages, diagrams, Azure DevOps work items, Swedish tenant announcements, and Notion workflows.
 - **Teaching:** platform engineering explained from zero for a trainee, with printable primers, ticket breakdowns, coaching, and quizzes (Claude Code only).
 
-Some skills reflect personal team conventions. In particular, review the project and team defaults in `azure-devops-author`, and the learner profile and `app-platform` repository references in `platform-tutor`, before adopting them elsewhere. Integration skills need their corresponding CLI, service connection, or local dependencies; copying a skill does not configure those services.
+Some skills reflect personal team conventions. In particular, review the project, team, and environment defaults in `azure-devops-author`, the risk areas and approval rules in `spec-to-pr`, the language and format in `tenant-announcement`, and the learner profile and `app-platform` repository references in `platform-tutor`, before adopting them elsewhere. Integration skills need their corresponding CLI, service connection, or local dependencies; copying a skill does not configure those services.
 
 ## Skills and agent profiles
 
@@ -59,9 +59,9 @@ Some skills reflect personal team conventions. In particular, review the project
 | Personal instructions | `AGENTS.md` | `CLAUDE.md` | `AGENTS.md` |
 | Bundled Codex system skills | Archived under `skills/.system` | Not registered | Not registered |
 
-The current snapshot has **53 Codex skills** (48 personal + 5 system), **49 Claude skills** (including the Claude-only `platform-tutor`), and **47 OpenCode skills + 1 command**. Claude and OpenCode each have eight agent profiles. See [adaptation details](docs/skill-sync.md).
+The current snapshot has **55 Codex skills** (50 personal + 5 system), **51 Claude skills** (including the Claude-only `platform-tutor`), and **49 OpenCode skills + 1 command**. Claude and OpenCode each have eight agent profiles. See [adaptation details](docs/skill-sync.md).
 
-Claude's `code-review` skill is named **`engineering-review`** to avoid its bundled `/code-review`; `plan` becomes **`implementation-plan`** to avoid the built-in `/plan` mode command. The workflow content comes from Codex, except that `engineering-review` also has Claude-only rules for follow-up reviews and for checking examples and design choices against real input.
+Claude's `code-review` skill is named **`engineering-review`** to avoid its bundled `/code-review`; `plan` becomes **`implementation-plan`** to avoid the built-in `/plan` mode command. The workflow content is the same in all three tools, apart from [tool-specific wording](docs/skill-sync.md#workflow-details).
 
 Only create delegated writers when the user explicitly requests subagents. Interactive workflows stay in the main session. Language, Kubernetes, security, reliability, and observability expertise stays in skills so it can help during implementation as well as review.
 

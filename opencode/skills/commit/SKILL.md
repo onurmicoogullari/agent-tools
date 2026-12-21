@@ -12,13 +12,14 @@ description: Use when generating commit messages or committing changes. Produces
 - Reuse any backlog answer already given for this work. If none was given, ask first: `Should this commit be linked to a backlog item? If yes, provide the exact text such as Fixes AB#123 or Relates to AB#123. If no, respond No.`
 - Print the full commit message and wait for explicit approval before committing.
 - Only run `git commit` if the user explicitly asked to commit. Otherwise stop after producing the message.
+- Keep one commit per branch. Fold every later edit, such as a review or CI fix, into it: amend, update the message so that it describes the whole commit, push with `git push --force-with-lease`, and update the pull request description to match. An edit that is already approved, or needs no approval, doesn't need another yes for the message. If someone else has commits on the branch, ask first.
 - Never include `Co-Authored-By` lines or mention AI/tooling.
 
 ## Scope
 
 For a branch-summary request, describe the branch as one logical unit. Resolve the base from the user’s instruction, PR metadata, or the remote default branch; use `main` or `master` only when unambiguous. Inspect the merge-base diff, recent commits, staged and unstaged changes, and relevant untracked files. State any exclusions.
 
-For an actual commit, write the message for the exact changes selected for that commit. Verify the staged diff before committing; do not describe earlier commits or files left out of the index as part of the new commit. Preserve unrelated changes.
+For an actual commit, write the message for the exact changes selected for that commit, or for the whole commit when you amend. Verify the staged diff before committing; do not describe earlier commits or files left out of the index as part of the new commit. Preserve unrelated changes.
 
 ## Format
 
@@ -28,15 +29,19 @@ For an actual commit, write the message for the exact changes selected for that 
 Summary
 <1-3 short sentences, at most 60 words: "Before this change, …", "After this change, …" and, if needed, what rollout still depends on. The effect of merging, not the technical changes. No hard line wraps.>
 
+Key decisions
+- <one or two sentences: what was decided, why, and the alternative that was rejected>
+- <at most 3 bullets>
+
 Key changes
 - <one line, at most 25 words: what changed + why it matters>
-- <at most 6 bullets>
+- <at most 4 bullets>
 
 Backlog
 <exact text the user provided>
 ```
 
-Omit `Backlog` entirely if the user answered `No`.
+Omit `Key decisions` when there was no real decision. Omit `Backlog` entirely if the user answered `No`.
 
 ## Length
 
@@ -44,7 +49,8 @@ Keep the message short enough to read in one glance. These are hard limits, not 
 
 - Title: at most 72 characters.
 - Summary: 1-3 sentences and at most 60 words in total. One idea per sentence; no chains of clauses joined by semicolons or `and ... so ... and`.
-- Key changes: at most 6 bullets, each one line of at most 25 words. Group related edits into one bullet (e.g. all tests, all docs, all RBAC) instead of one bullet per file.
+- Key decisions: at most 3 bullets of one or two sentences each.
+- Key changes: at most 4 bullets, each one line of at most 25 words. Group related edits into one bullet (e.g. all tests, all docs, all RBAC) instead of one bullet per file.
 - Do not repeat in Key changes what the Summary already says, and leave out mechanical edits such as kustomization entries, regenerated golden files or comment rewording.
 - Before presenting, count the Summary's words and the bullets, and cut until the message fits. Prefer dropping detail over compressing it into longer sentences.
 

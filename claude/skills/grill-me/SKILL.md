@@ -9,7 +9,7 @@ Interview the user relentlessly about a plan or design until there is shared und
 
 ## Rules
 
-- Ask one question at a time.
+- Ask all questions that don't depend on each other in one message. Save a question that depends on an answer for the next round.
 - Walk down each branch of the decision tree and resolve dependencies between decisions.
 - For each question, include your recommended answer.
 - If a question can be answered by exploring the codebase, inspect the codebase instead of asking.
