@@ -179,7 +179,7 @@ Use P1 for a design objection only when merging commits to a seriously harmful o
 
 Never move a trust-boundary, security, data-loss, removed-safeguard, or misleading-documentation issue into optional points or residual risk to keep the finding count low. A false statement in a comment, message, or README that an operator or tenant would act on is at least P3.
 
-For each finding, provide a short imperative title, the tightest file and line or diff hunk, triggering scenario, impact, evidence, and the smallest safe remedy. Mention trade-offs only when decision-relevant and state uncertainty explicitly. Omit claims that do not survive an attempt to falsify them. Do not inflate severity, combine unrelated issues, or bury blockers.
+For each finding, provide a short imperative title, the tightest file and line or diff hunk, triggering scenario, impact, evidence, and the smallest safe remedy. Mention trade-offs only when decision-relevant and state uncertainty explicitly. Leave claims that do not survive an attempt to falsify them out of the findings, and list them under Verification. Do not inflate severity, combine unrelated issues, or bury blockers.
 
 ## Deliver the Review
 
@@ -188,7 +188,7 @@ Lead with findings in priority order, placing a fundamental design problem first
 1. **Recommendation:** `Introduce`, `Introduce after changes`, `Reconsider the approach`, or `Do not introduce`, with concise rationale.
 2. **Verdict:** `Block`, `Changes requested`, `Approve with caveats`, or `No material findings`.
 3. **Scope:** Target, base or range, reviewed head commit, whether this is a follow-up review and from which commit, working-tree state, exclusions, and whether the review ran in a fresh agent.
-4. **Verification:** Checks run and outcomes.
+4. **Verification:** Checks run and outcomes, the evidence that confirms each finding, and one line for each suspected issue that turned out to be wrong, as "Review Findings" in `CLAUDE.md` says.
 5. **Residual risk:** Unverified areas, assumptions, or safe post-merge follow-up.
 
 If no finding qualifies, say `No material findings` and still report scope, verification, and residual risk. Keep clearly valuable optional improvements separate from findings; never invent an issue to make the review look useful.

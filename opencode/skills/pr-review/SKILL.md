@@ -51,13 +51,13 @@ Scale the depth to the size of the change. A ten-line fix needs sections 1, 2, a
 
 End the turn after the mental model. Ask whether the user has questions or is ready for the review. Answer questions until the user says to continue.
 
-Then load the `code-review` skill with `skill({ name: "code-review" })` and follow it with this scope: the head commit compared with its merge base on `baseRefName`. That skill runs the review in a fresh reviewer agent. Give the reviewer only what it allows: the scope, the repository instructions, the commit messages, and the pull request description. Do not pass the mental model, the user's questions, this conversation, or the existing review discussion; they would make the reviewer read the change as intended instead of as written.
+Then load the `code-review` skill with `skill({ name: "code-review" })` and follow it for the head commit, with its merge base on `baseRefName` as the base. Its follow-up rules decide whether to review the whole pull request or only the changes since the user's last review. That skill runs the review in a fresh reviewer agent. Give the reviewer only what it allows: the scope, the repository instructions, the commit messages, and the pull request description. Do not pass the mental model, the user's questions, this conversation, or the existing review discussion; they would make the reviewer read the change as intended instead of as written.
 
 Deliver the review as `code-review` specifies.
 
 ## 6. Draft review comments
 
-Ask which findings to turn into comments. Default to every finding the user does not dispute.
+Ask which findings to turn into comments. Default to every confirmed finding the user does not dispute; see "Review Findings" in `AGENTS.md`.
 
 Draft the comments by following the "PR Review Comments" section of `AGENTS.md`:
 

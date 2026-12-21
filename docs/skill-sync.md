@@ -22,7 +22,7 @@ The five Codex agent profiles are `backend-architect`, `platform-architect`, `de
 
 Claude’s five advisory profiles allow file reading, search, web research, and skill loading; they explicitly exclude shell execution, edits, and nested agents. OpenCode starts with a deny-all tool rule and allows the corresponding inspection tools. Its skill permission map retains the deny rule for shared `plan` skills, and external file access requires permission.
 
-Command execution and live MCP queries belong to the parent session. Advisory agents return the exact commands or queries needed; the parent can collect the evidence within the user’s authorized scope and pass it back. This sacrifices independent shell diagnostics to enforce the advisory role without relying on a parent permission mode. Codex’s original agent profiles retain their native read-only sandbox.
+Command execution and live MCP queries belong to the parent session. Advisory agents return the exact commands or queries needed; the parent can collect the evidence within the user’s authorized scope and pass it back. This sacrifices independent shell diagnostics to enforce the advisory role without relying on a parent permission mode. Codex subagents inherit the parent session's sandbox, and `sandbox_mode` in an agent file does not override it. The Codex profiles are therefore read-only by instruction. For an enforced read-only review, start the parent session in a read-only sandbox.
 
 ## Codex-only bundle
 
@@ -30,10 +30,12 @@ Command execution and live MCP queries belong to the parent session. Advisory ag
 
 ## Claude-only content
 
-Some Claude content was written in the local Claude installation and has not been ported to Codex or OpenCode yet:
+`platform-tutor` was written in the local Claude installation and has not been ported to Codex or OpenCode. It teaches platform engineering to a trainee and helps their mentor prepare material. Its `scripts/build-pdf.sh` needs Chrome, Chromium, or Edge to print primers to PDF.
 
-- `platform-tutor` teaches platform engineering to a trainee and helps their mentor prepare material. Its `scripts/build-pdf.sh` needs Chrome, Chromium, or Edge to print primers to PDF.
-- `engineering-review` adds follow-up reviews that cover only the changes since the user's last review, extra instructions for briefing and checking a fresh reviewer, and checks that examples and design choices hold under real input. The Codex and OpenCode `code-review` skills do not have these sections.
+## Differences from the laptop
+
+- The repository copies of `spec-to-pr` say "suppliers" where the laptop copy names one, because this repository is public. Keep that difference when syncing.
+- The `rex` skill is left out because the Rex CLI installs and updates it.
 
 ## Workflow details
 
@@ -41,7 +43,12 @@ Some Claude content was written in the local Claude installation and has not bee
 - Design workflows reuse context from the current conversation before starting an onboarding interview.
 - `commit` distinguishes a branch-summary message from a message for the exact staged changes in a new commit. Branch inspection includes staged, unstaged, and relevant untracked changes.
 - GitHub helper examples use Python 3; Claude resolves bundled helpers with `${CLAUDE_SKILL_DIR}`.
-- `pr-review` chains `describe` and the review skill (`engineering-review` in Claude). It keeps the mental model and earlier PR discussion out of the fresh reviewer, and posts comments only after approval. Only Claude names a session-title tool; the others print the title. In Claude, `engineering-review` also decides whether a repeat review covers only the changes since the user's last review.
+- `pr-review` chains `describe` and the review skill (`engineering-review` in Claude). It keeps the mental model and earlier PR discussion out of the fresh reviewer, and posts comments only after approval. Only Claude names a session-title tool; the others print the title. The review skill decides whether a repeat review covers only the changes since the user's last review.
+- The review skill and `spec-to-pr` start the reviewer in each tool's own way: Codex spawns the `reviewer` custom agent, which it does only when the user, `AGENTS.md`, or a skill asks for it. OpenCode uses the Task tool.
+- The reviewers have different access. In Claude and OpenCode they have no shell, so the lead saves the diff and changed files for them first. In Codex they can run local `git` commands, so the lead only saves what the sandbox may block, such as pull request data from `gh`.
+- "Review Findings" and "Improve the Way We Work" are in `CLAUDE.md` and both `AGENTS.md` files. The review skills, `gh-address-comments`, `spec-to-pr`, and the `reviewer` agent refer to "Review Findings", so install the instruction file together with the skills.
+- Codex CLI 0.176.0 and later leave skill descriptions out of the initial skill list, so skills refer to each other as `$skill-name` and new skills need names that describe the task.
+- OpenCode files use the 1.x format (`permission`, `subtask`, and `skill({ name: "..." })`). OpenCode 2 renames these, but still reads existing agent, command, and skill files.
 - `find-skills` targets the current agent explicitly and respects project versus user installation scope.
 
 ## Maintenance checks
@@ -65,3 +72,11 @@ The native format decisions were checked against these pages on 2026-09-15:
 - [Skills CLI agent targeting](https://github.com/vercel-labs/skills)
 - [OpenCode commands](https://opencode.ai/docs/commands/)
 - [OpenCode MCP servers](https://opencode.ai/docs/mcp-servers/)
+
+These pages were checked on 2026-12-21:
+
+- [Codex skills](https://learn.chatgpt.com/docs/build-skills)
+- [Codex subagents](https://learn.chatgpt.com/docs/agent-configuration/subagents)
+- [OpenCode 1 skills](https://opencode.ai/v1/docs/skills/)
+- [OpenCode 1 agents](https://opencode.ai/v1/docs/agents/)
+- [Migrating from OpenCode 1](https://opencode.ai/docs/migrate-v1/)

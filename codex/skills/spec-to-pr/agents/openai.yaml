@@ -1,0 +1,4 @@
+interface:
+  display_name: "Spec to PR"
+  short_description: "Take a change from spec to pull request"
+  default_prompt: "Use $spec-to-pr to turn this idea into a one-page spec, build and review it, and prepare the pull request."

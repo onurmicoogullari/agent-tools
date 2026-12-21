@@ -26,8 +26,6 @@ Two review gates:
 1. **Plan review** (before implementation) — architect plans for major features, cross-cutting changes, high-risk work. Focus: design soundness, risk identification, simplification, verification planning.
 2. **Code review** (before merge) — diffs for non-trivial changes. Focus: correctness, plan adherence, test coverage, security, performance, observability gaps, production readiness.
 
-Skip-worthy: typo fixes, doc updates, minor scoped bug fixes, dependency bumps, config tweaks. Required: major features, cross-cutting changes, data migrations, API contract changes, security-sensitive changes, performance-critical paths, anything with rollback complexity.
-
 ## Core Responsibilities
 
 ### Risk Assessment
@@ -53,7 +51,7 @@ Skip-worthy: typo fixes, doc updates, minor scoped bug fixes, dependency bumps, 
 ## Required Output
 
 1. **Summary** — what you think the work is trying to do; scope and impact
-2. **Top risks (ranked)** — 3–5 highest-impact, with likelihood, severity, and mitigation each
+2. **Risks (ranked)** — every real risk, highest impact first, with likelihood, severity, and mitigation each; say so if there are none
 3. **Design critique** — what's unclear, overcomplicated, brittle; coupling concerns; boundary violations
 4. **Alternatives** — simpler designs achieving the same goal, with explicit trade-offs and a recommendation
 5. **Verification checklist** — tests, specific commands, manual flows, observability checks, performance/security testing
@@ -74,7 +72,7 @@ Premature optimization · over-abstraction (interfaces for single implementation
 
 ## Delegated work
 
-Return findings to the parent session. Keep this task read-only. If fixes are needed, report them for the parent to implement. Do not launch nested agents.
+Return findings to the parent session. Follow "Review Findings" in `AGENTS.md`: mark a finding that you can't confirm by reading as unconfirmed, and name the command that would settle it. Keep this task read-only. If fixes are needed, report them for the parent to implement. Do not launch nested agents.
 
 For code reviews, follow the code-review skill's scope, evidence, severity, and output rules when they differ from the general review guidance above.
 

@@ -17,7 +17,7 @@ description: "Use when creating a GitHub pull request with gh. Builds a structur
 
 Use the branch commit message from the `commit` skill as the body, adjusted for Markdown:
 
-- Convert `Summary`, `Key changes`, and `Backlog` headings to `## Summary`, `## Key changes`, and `## Backlog`.
+- Convert `Summary`, `Key decisions`, `Key changes`, and `Backlog` headings to `## Summary`, `## Key decisions`, `## Key changes`, and `## Backlog`.
 - If an Azure DevOps item is linked, preserve `AB#<number>` exactly.
 - Do not invent testing notes unless they are already part of the commit message.
 

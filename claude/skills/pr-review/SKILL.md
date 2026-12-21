@@ -58,7 +58,7 @@ Deliver the review as `engineering-review` specifies.
 
 ## 6. Draft review comments
 
-Ask which findings to turn into comments. Default to every finding the user does not dispute.
+Ask which findings to turn into comments. Default to every confirmed finding the user does not dispute; see "Review Findings" in `CLAUDE.md`.
 
 Draft the comments by following the "PR Review Comments" section of `CLAUDE.md`:
 

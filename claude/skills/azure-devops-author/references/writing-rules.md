@@ -72,8 +72,13 @@ Bad: `Crossplane is not deployed in the observability cluster.`
 
 Good: `Crossplane is installed and reconciled through GitOps in the target cluster.`
 
+For a change that might impact customers in Test, Test-Observ, Prod or Prod-Observ, include a criterion such as:
+
+`The container community channel has a notice posted before the first change in Test, updates on any problems that affected customers, and a completion post made after verification.`
+
 ## Anti-Patterns
 
+- Leaving out the container community channel posts for a change that might impact customers in Test, Test-Observ, Prod or Prod-Observ.
 - Creating an Epic, Bug, or Task.
 - Creating any item without a parent.
 - Skipping collision scan.

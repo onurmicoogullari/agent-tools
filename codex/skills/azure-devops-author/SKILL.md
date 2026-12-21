@@ -32,8 +32,24 @@ If the user asks for an Epic, Bug, or Task, decline and offer to draft an allowe
 3. Search for overlapping open Features/User Stories before drafting.
 4. Resolve and confirm the parent ID. Never invent IDs.
 5. Draft using `Background`, `Objective`, `Scope`, and acceptance criteria.
+   If the work changes a customer environment, apply [Customer Environments](#customer-environments).
 6. After approval, create/update/link as separate confirmed operations.
 7. Return item URL, parent, and links added.
+
+## Customer Environments
+
+`Test`, `Test-Observ`, `Prod` and `Prod-Observ` are customer environments. `InfraDev` and `InfraDev-Observ` are internal to the platform team.
+
+When a story makes a change in a customer environment that might impact customers, such as restarts, dropped connections, downtime or changed behavior:
+
+- State in `Scope` that the team keeps customers informed in the container community channel:
+  - **Before the change:** when it happens and what customers might notice.
+  - **If problems occur:** what is affected, and updates until it is resolved.
+  - **After the change:** that it is done, once everything is verified.
+- Add an acceptance criterion that covers these posts.
+- Remind the user about the posts when you show the draft.
+
+If you can't tell whether customers might be impacted, treat the change as one that might. Never post in the channel yourself.
 
 ## Read When Needed
 
