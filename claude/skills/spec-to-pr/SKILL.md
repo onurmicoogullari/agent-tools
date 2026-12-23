@@ -9,6 +9,12 @@ The user decides on the spec and on everything that goes out in their name. Clau
 
 Example: the user says "tenants should get an alert when a volume fills up". Claude sends five questions in one message, each with a recommendation, and then a one-page spec. After the user's yes, the next message explains the finished change and asks whether to commit, push and open the pull request.
 
+## Before you start: name the session
+
+Before the first question or edit, also for a small change, choose the branch name as "Git Branches" in `CLAUDE.md` says. Set the session title to exactly that name, for example `feat/volume-alerts`. If the work continues on a branch that already has its own name, use that one. In the Claude desktop app, use the session title tool with `self` as the session. If no such tool is available, state the title in one line and continue.
+
+If the spec leads to a better branch name, change the session title too, so that they always match.
+
 ## 1. Write the spec
 
 Write one page with the user, using `grill-me`. Show it in the chat and don't commit it.
