@@ -8,6 +8,7 @@ description: "Use when creating a GitHub pull request with gh. Builds a structur
 ## Rules
 
 - Only create a PR when the user explicitly asks.
+- Create pull requests ready for review (never pass `--draft` unless the user explicitly asks for a draft).
 - Use `gh` for GitHub operations.
 - Never mention AI/tooling, include `Co-Authored-By`, or add a `Test plan` section.
 - The PR title should always be one sentence without `.`.
